@@ -1,0 +1,120 @@
+/*
+  Noche lila + Órbita.
+  Source of truth: docs/design/brand.md
+  Semantic names stay stable if a later layout PR starts from neutrals.
+*/
+
+@theme {
+  --color-background: #0e0f14;
+  --color-surface-sunken: #0a0b10;
+  --color-surface: #16171f;
+  --color-surface-raised: #1c1d27;
+  --color-surface-overlay: #242532;
+
+  --color-foreground: #eeeff5;
+  --color-foreground-secondary: #a3a8b8;
+  --color-foreground-muted: #8b90a0;
+
+  --color-border: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-foreground) 14%, transparent);
+
+  --color-accent: #a5b4fc;
+  --color-accent-hover: #c7d2fe;
+  --color-accent-muted: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --color-accent-foreground: #0e0f14;
+
+  --color-primary: #eeeff5;
+  --color-primary-foreground: #0e0f14;
+
+  --color-ring: #a5b4fc;
+
+  --color-success: #4cc38a;
+  --color-success-muted: color-mix(in srgb, var(--color-success) 14%, transparent);
+  --color-warning: #e8b86d;
+  --color-warning-muted: color-mix(in srgb, var(--color-warning) 14%, transparent);
+  --color-danger: #e5484d;
+  --color-danger-muted: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  --color-info: #a5b4fc;
+  --color-info-muted: color-mix(in srgb, var(--color-info) 14%, transparent);
+
+  --font-sans: var(--font-manrope, "Manrope"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono, "IBM Plex Mono"), ui-monospace,
+    "Cascadia Mono", "SFMono-Regular", menlo, consolas, monospace;
+
+  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  --text-title: clamp(1.75rem, 1.5rem + 0.8vw, 2rem);
+  --text-heading: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.2vw, 1.25rem);
+  --text-body: 1rem;
+  --text-ui: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  --spacing-section: 5rem;
+  --spacing-section-lg: 8rem;
+}
+
+:root {
+  color-scheme: dark;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --width-content: 72rem;
+  --width-prose: 36rem;
+  --header-height: 4rem;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.28);
+  --highlight-inset: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
