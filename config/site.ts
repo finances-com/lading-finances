@@ -11,6 +11,7 @@ function siteUrl(): URL | undefined {
 
 export const site = {
   name: messages.common.productName,
+  title: messages.seo.homeTitle,
   description: messages.seo.homeDescription,
   url: siteUrl(),
 } as const;

@@ -4,7 +4,7 @@ import { messages } from "@/lib/messages";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
-  title: site.name,
+  title: site.title,
   description: site.description,
   ...(site.url ? { metadataBase: site.url } : {}),
 };
