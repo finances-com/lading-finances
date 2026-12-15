@@ -1,6 +1,6 @@
 # Especificación de la landing
 
-Issue [#16](https://github.com/finances-com/lading-finances/issues/16). Rol: 01 Analyst. Fecha: 14 dic 2026.
+Issue [#16](https://github.com/finances-com/lading-finances/issues/16). Rol: 01 Analyst. Fecha: 14 dic 2026. Actualización del mismo día: tuteo (Emilio) y App Router (Guardian).
 
 Este documento cierra **qué cuenta la landing, en qué orden, para quién y qué tiene que poder citar un buscador o un asistente**. La intención del copy está aquí. El texto final lo pule UX/UI en `messages/es.json`. Esta spec no edita ese archivo, ni `app/`, ni `styles/`.
 
@@ -64,9 +64,11 @@ Eje, ya elegido: **«Tu dinero, claro y en calma.»**
 
 Esa frase es la voz. No es la definición citable y no reemplaza al `h1`. Se muestra **una vez en el hero**, como línea de tono junto al título factual. Una segunda aparición solo en el footer, como firma, si Emilio confirma la pregunta 2. No se repite en features, en el CTA ni en el title de SEO: ahí hace falta la frase que un buscador puede citar.
 
-El resto del tono sale del brief:
+El brief (10 dic 2026) pedía voseo. Emilio lo sustituyó: la marca le habla al usuario de **tú**, con tono fintech profesional. El copy público y esta guía usan tuteo. No queda voseo (`vos`, `registrás`, `entrá`, `llevás`, `sos`). El PR #11 está en voseo: UX/UI lo pasa a tú en `messages/es.json` y en el outline si lo repite.
 
-- Español **es-GT**, voseo, frases cortas.
+El resto del tono sale del brief, con ese ajuste de tratamiento:
+
+- Español **es-GT**, tuteo, frases cortas.
 - En metas se puede alentar. En gastos y límites se informa, no se juzga.
 - El número concreto va cuando es real (80, 90, 100). No se inventan otros.
 - Sin signos de exclamación. Sin emojis. Sin «nuevo», «pro», «beta» ni insignias.
@@ -98,6 +100,8 @@ Hechos, no decisiones de este documento:
 
 El copy no describe colores ni tipografía. No nombra a Emilio ni a ninguna persona del equipo.
 
+El color del CTA primario (off-white o lila) es decisión de marca de Emilio y sigue **pendiente**. Esta spec no elige uno ni cambia el otro. El texto del botón sigue siendo «Entrar a la app».
+
 ## Secciones en orden
 
 Se mantiene el orden del PR #11. En celular, el pulgar ve primero qué es, después qué hace, después cómo se usa, después la verdad sobre el precio, después las preguntas, y al final un solo cierre.
@@ -108,14 +112,14 @@ Patrón de landing (UI UX Pro Max, `data/landing.csv`): base **Hero + Features +
 |---|---|---|---|---|
 | 0 | Barra `header` + `nav` | — | Orientar y ofrecer Entrar | Nombre placeholder + anclas. Sin `h1` |
 | 1 | Hero | — | Responder qué es, en una frase citable | App privada, una persona, celular, Guatemala, no es un banco |
-| 2 | Features | `features` | Mostrar las cuatro capacidades y el límite del producto | Qué podés hacer, y qué no es |
+| 2 | Features | `features` | Mostrar las cuatro capacidades y el límite del producto | Qué puedes hacer, y qué no es |
 | 3 | Cómo funciona | `how-it-works` | Bajar la promesa a tres pasos reales | Primero se entra; los números no están en esta página |
 | 4 | Precio | `pricing` | No mentir sobre la tarifa | No hay precio publicado |
 | 5 | FAQ | `faq` | Responder lo que la gente preguntaría | Misma redacción visible y en `FAQPage` |
 | 6 | CTA | `cta` | Un solo siguiente paso | Entrar. La app es privada |
 | 7 | Footer | — | Cierre legal y firma | Borradores de privacidad y términos |
 
-Rutas públicas, en inglés: `/`, `/privacy`, `/terms`. Las anclas no son URLs del sitemap.
+Rutas públicas, en inglés: `/`, `/privacy`, `/terms`, como páginas del App Router (`app/page.tsx`, `app/privacy/page.tsx`, `app/terms/page.tsx`). Las anclas no son URLs del sitemap. El detalle de archivos está en «Implementación».
 
 Landmarks: `header`, `nav`, `main`, `footer`. Un enlace «Saltar al contenido» al inicio de `main`. Un solo `h1` por página. `h2` de sección, `h3` de ítem, paso o pregunta. Sin salto a `h4`.
 
@@ -125,7 +129,7 @@ Objetivo: que alguien, o un asistente, pueda citar la página sin abrir otra sec
 
 **Frase citable** (el `h1` más la primera oración del lead tienen que poder resumirse así; UX/UI pule la redacción, no los hechos):
 
-> App privada de finanzas personales para una persona: registrás gastos e ingresos, ponés límites por categoría y seguís metas de ahorro desde el celular, en Guatemala. No es un banco.
+> App privada de finanzas personales para una persona: registras gastos e ingresos, pones límites por categoría y sigues metas de ahorro desde el celular, en Guatemala. No es un banco.
 
 Intención:
 
@@ -146,7 +150,7 @@ Mensaje: «Cuatro cosas del día a día, sin Excel.» Cada `h3` nombra la capaci
 | Ítem | Intención del párrafo |
 |---|---|
 | Gastos e ingresos | Registrar el movimiento con etiqueta y categoría. El mes se lee: ingresos, gastos y balance |
-| Límites | Hay un tope. Aviso al 80, 90 y 100 %. Informa cuánto llevás. No regaña |
+| Límites | Hay un tope. Aviso al 80, 90 y 100 %. Informa cuánto llevas. No regaña |
 | Metas | Hay una meta y un avance. Se puede alentar. No promete rendimiento ni invierte |
 | Facturas y garantías | Se guardan para encontrarlas y ver las que vencen. Sin calendario interno (no decir «30, 7 y 1 día»: es un detalle de job, no una promesa de la página) |
 | Qué no es | Banco, Excel, inversión, cripto, y no se conecta sola al banco |
@@ -157,9 +161,9 @@ SEO/GEO: estas cuatro frases son el cuerpo que sostiene la definición del hero.
 
 Objetivo: decir el mecanismo real de una app privada, en tres pasos.
 
-1. **Entrá.** Hace falta iniciar sesión. Esta página no lista movimientos.
-2. **Registrá el primer movimiento.** Hace falta al menos una etiqueta y una categoría. Sin eso no se guarda un gasto o un ingreso.
-3. **Poné un límite o una meta.** El uso es diario, en el celular. Los montos salen en la moneda del perfil.
+1. **Entra.** Hace falta iniciar sesión. Esta página no lista movimientos.
+2. **Registra el primer movimiento.** Hace falta al menos una etiqueta y una categoría. Sin eso no se guarda un gasto o un ingreso.
+3. **Pon un límite o una meta.** El uso es diario, en el celular. Los montos salen en la moneda del perfil.
 
 No hardcodear «Q» ni «GTQ» en el JSX. Si el copy dice quetzales, es como práctica en Guatemala, y aclara que la moneda sale del perfil.
 
@@ -185,7 +189,9 @@ El `h3` visible y `name` del JSON-LD son el mismo texto. La respuesta visible y 
 
 Objetivo: cerrar con un paso, no con otro discurso.
 
-Mensaje: «Entrá para ver tus números.» Los gastos no se listan en esta página. Un botón, la misma acción que el hero y que `nav.enter`. Sin lista de espera ni alta pública, hasta que Emilio cambie la pregunta 4.
+Mensaje: «Entra para ver tus números.» Los gastos no se listan en esta página. Un botón, la misma acción que el hero y que `nav.enter`. Sin lista de espera ni alta pública, hasta que Emilio cambie la pregunta 4.
+
+El relleno del botón (off-white o lila sobre Noche lila) queda pendiente de Emilio. No es una decisión de copy.
 
 ### Footer
 
@@ -235,7 +241,7 @@ Conjunto que esta spec considera cerrado **en intención**. UX/UI puede acortar 
 | ¿Para quién es? | Para una persona que quiere ordenar su dinero sin hojas de cálculo y sin ser experta. No es para una familia ni para un negocio. El rango 18–35 solo si Emilio lo confirma | Audiencia |
 | ¿Es un banco? | No. No abre cuentas bancarias, no mueve dinero, no es una billetera. Registra lo que la persona anota | Desambiguación |
 | ¿Se conecta a mi banco de Guatemala? | No. Las cuentas son etiquetas. No hay sincronización automática | Objeción real |
-| ¿Me regaña si me paso del límite? | No. Avisa al 80, 90 y 100 % e informa cuánto llevás | Tono del brief; el PR #11 no la tenía |
+| ¿Me regaña si me paso del límite? | No. Avisa al 80, 90 y 100 % e informa cuánto llevas | Tono del brief; el PR #11 no la tenía |
 | ¿Tengo que saber de finanzas? | No. Sirve para registrar y ver el mes, no para asesorar | Audiencia del brief; el PR #11 no la tenía |
 | ¿En qué moneda están los montos? | En la moneda del perfil. En Guatemala, en la práctica, quetzales. El símbolo no va fijo en el código de la página | Brief |
 | ¿Cuánto cuesta? | No hay un precio publicado. No hay planes ni «gratis» en este sitio | Honestidad |
@@ -244,7 +250,28 @@ Conjunto que esta spec considera cerrado **en intención**. UX/UI puede acortar 
 | ¿La puedo usar con mi pareja o mi familia? | No. Es para una persona. No hay cuentas compartidas | Alcance |
 | ¿Sirve para invertir o para cripto? | No. No cotiza activos ni ejecuta órdenes | Desambiguación |
 
-Doce preguntas. El PR #11 tenía diez. Las dos nuevas no agregan capacidades: dicen en voz alta el tono y la audiencia que el brief ya fijó.
+Doce preguntas. El PR #11 tenía diez. Las dos nuevas no agregan capacidades: dicen en voz alta el tono y la audiencia que el brief ya fijó. Las respuestas van en tuteo, igual que el resto del copy.
+
+## Implementación (Next.js App Router)
+
+La landing se construye con el **App Router** de Next.js. El contrato de archivos es este. No hay directorio `pages/` ni rutas `pages/privacy` o `pages/terms`.
+
+| URL | Archivo | Metadata |
+|---|---|---|
+| `/` | `app/page.tsx` | `metadata` o `generateMetadata` en esta página, o la base en el layout |
+| `/privacy` | `app/privacy/page.tsx` | `generateMetadata` (o `metadata`) con `seo.privacyTitle` y `seo.privacyDescription` |
+| `/terms` | `app/terms/page.tsx` | `generateMetadata` (o `metadata`) con `seo.termsTitle` y `seo.termsDescription` |
+
+`app/layout.tsx` es el layout raíz. Ahí vive `<html lang="es-GT">`. Exporta `metadata` o `generateMetadata` de la Metadata API de Next.js (`import type { Metadata } from "next"`). Title, description, canonical, Open Graph y Twitter salen de `config/site.ts`, que lee `lib/env.ts` (Zod). No hay dominio escrito en el layout ni en el JSX. Sin `noindex`.
+
+Rastreo y datos estructurados, también por App Router:
+
+- `app/sitemap.ts` exporta el sitemap (`MetadataRoute.Sitemap`). Solo `/`, `/privacy` y `/terms`. Sin anclas.
+- `app/robots.ts` permite `/` y apunta al sitemap. No copia el `noindex` de la app de producto.
+- JSON-LD (`Organization`, `WebSite`, `FAQPage`, `SoftwareApplication` o `WebApplication`) es un componente tipado de React, renderizado desde `app/layout.tsx` o desde `app/page.tsx`. `FAQPage` solo en la home. No es un string suelto ni un archivo de Pages Router.
+- `public/llms.txt` es el archivo estático. Su texto sale de `seo.llmsTxt` o de `config/site.ts`, no de un párrafo pegado en el layout.
+
+Las anclas (`#features`, `#how-it-works`, `#pricing`, `#faq`, `#cta`) viven en `app/page.tsx`. No son rutas.
 
 ## SEO y GEO
 
@@ -275,11 +302,11 @@ Preguntas a un asistente (el FAQ y el hero las responden con un hecho, no con un
 
 El title de `/` incluye «finanzas personales» y «Guatemala». La description es la frase citable del hero, en menos de ~160 caracteres cuando UX/UI la cierre, más «No es un banco» si cabe. Sin el tagline en el title.
 
-`html lang="es-GT"`. Sin `noindex`. Canonical, Open Graph y Twitter salen de `config/site.ts` / `lib/env.ts`, no de un dominio escrito en el componente. El dominio concreto es pregunta abierta; el mecanismo no.
+`html lang="es-GT"` en `app/layout.tsx`. Sin `noindex`. Canonical, Open Graph y Twitter salen de `generateMetadata` / `metadata`, alimentados por `config/site.ts` / `lib/env.ts`, no de un dominio escrito en el componente. El dominio concreto es pregunta abierta; el mecanismo no.
 
 ### JSON-LD
 
-Componente tipado, no un string suelto. Sin datos personales ni secretos.
+Componente tipado en el árbol de `app/`, no un string suelto. Sin datos personales ni secretos.
 
 | Tipo | Contenido que esta spec exige |
 |---|---|
@@ -292,7 +319,7 @@ Componente tipado, no un string suelto. Sin datos personales ni secretos.
 
 ### `llms.txt`
 
-`public/llms.txt` describe el producto para un agente. El texto vive en mensajes o config (`seo.llmsTxt` en el PR #11), no en un párrafo suelto del layout. Tiene que decir, en este orden:
+`public/llms.txt` describe el producto para un agente. El texto vive en mensajes o config (`seo.llmsTxt` en el PR #11), no en un párrafo suelto de `app/layout.tsx`. Tiene que decir, en este orden:
 
 1. Qué es: la frase citable.
 2. Para quién: una persona en Guatemala, uso diario en el celular, textos es-GT, sin exigir experiencia financiera. Sin rango de edad salvo confirmación.
@@ -310,9 +337,9 @@ El `llms.txt` del PR #11 dice que paleta y logo aún no están elegidos. Eso ya 
 
 ### Sitemap y robots
 
-`sitemap.ts`: `/`, `/privacy`, `/terms`. Sin anclas.
+`app/sitemap.ts`: `/`, `/privacy`, `/terms`. Sin anclas.
 
-`robots.ts`: permite `/` y señala el sitemap. Esta landing no copia el `noindex` de la app.
+`app/robots.ts`: permite `/` y señala el sitemap. Esta landing no copia el `noindex` de la app. No hay equivalentes en `pages/`.
 
 ### Semántica que el copy tiene que respetar
 
@@ -336,9 +363,10 @@ Comprobables leyendo `messages/es.json` cuando UX/UI lo actualice, y el HTML cua
 7. **FAQ = JSON-LD.** Dado el `FAQPage`, cuando se compara con `#faq`, entonces hay las mismas preguntas y las mismas respuestas, en el mismo orden, incluyendo «¿Me regaña si me paso del límite?» y «¿Tengo que saber de finanzas?».
 8. **CTA único.** Dado hero, barra y cierre, cuando se sigue la acción primaria, entonces las tres van a la URL de la app definida en configuración, y no hay un segundo destino de espera, demo o tienda.
 9. **Legales en borrador.** Dado `/privacy` y `/terms`, cuando se lee el banner y la meta description, entonces dicen que no son política ni contrato vigente, y no hay correo, domicilio ni nombre legal inventados.
-10. **Idioma.** Dado un texto visible, cuando se lee, entonces está en es-GT con voseo, sin exclamaciones y sin emoji.
-11. **Indexable.** Dado el HTML de `/`, cuando se revisan robots y metadata, entonces no hay `noindex`, `lang` es `es-GT`, y title/description salen de configuración, no de un literal en el layout.
+10. **Idioma.** Dado un texto visible, cuando se lee, entonces está en es-GT con tuteo (tú), sin voseo, sin exclamaciones y sin emoji.
+11. **Indexable.** Dado el HTML de `/`, cuando se revisan `app/robots.ts` y la Metadata API, entonces no hay `noindex`, `lang` es `es-GT` en `app/layout.tsx`, y title/description salen de `generateMetadata` o `metadata` vía configuración, no de un literal en el layout.
 12. **llms.txt.** Dado `public/llms.txt`, cuando se lee, entonces cubre los nueve puntos de esta spec y no dice que la paleta o el logo siguen sin elegir.
+13. **App Router.** Dado el repo de la landing, cuando se buscan las rutas públicas, entonces existen `app/layout.tsx`, `app/page.tsx`, `app/privacy/page.tsx`, `app/terms/page.tsx`, `app/sitemap.ts` y `app/robots.ts`, el JSON-LD es un componente en `app/`, y no existe un directorio `pages/`.
 
 ## Diferencias con el PR #11
 
@@ -357,6 +385,7 @@ Ajustes que esta spec pide. Los aplica UX/UI en `messages/es.json`; no van en es
 | 7 | El outline dice «sin marca» en el copy | Sigue siendo cierto para nombre, logo y paleta. Deja de ser cierto para el tagline |
 | 8 | No define la frase citable como criterio | El hero tiene que poder citarse con la frase de esta spec |
 | 9 | No prohíbe un `Offer` a precio 0 | Queda prohibido hasta que haya un precio real |
+| 10 | Copy provisional en voseo (`Registrá`, `poné`, `guardá`, `seguí`, `llevás`, `Iniciá`, `Creá`, `Usala`, `tenés`, `vos`, `Sos`) en `messages/es.json` y la guía del outline | Pasa a tuteo: `Registra`, `pon`, `guarda`, `sigue`, `llevas`, `Inicia`, `Crea`, `Úsala`, `tienes`, `tú`, `Eres`. El brief pedía voseo; Emilio decidió tú |
 
 No se pide cambiar el orden de las secciones ni partir precio y FAQ en otra página.
 
@@ -374,7 +403,7 @@ No se pide cambiar el orden de las secciones ni partir precio y FAQ en otra pág
 Hasta responder, se implementa lo que esta spec ya fijó: tagline como tono, frase citable en el hero, sin precio, sin edad publicada, sin módulos extra, legales en borrador.
 
 1. **Nombre público.** ¿Qué texto reemplaza a «App de finanzas personales»? «Órbita» queda como concepto de logo, no como nombre, salvo que lo confirmes. «finances» sigue provisional.
-2. **Dónde se ve el tagline.** Propuesta: una vez en el hero (además del `h1`) y una vez en el footer, como firma. ¿Confirmás las dos, o solo el hero?
+2. **Dónde se ve el tagline.** Propuesta: una vez en el hero (además del `h1`) y una vez en el footer, como firma. ¿Confirmas las dos, o solo el hero?
 3. **Precio.** ¿Hay tarifa, prueba, «gratis» o planes para mostrar? Si no, la sección Precio se queda en «no hay precio publicado».
 4. **Destino de Entrar.** ¿La URL de la app (inicio de sesión) o un formulario de espera? Hoy: la URL de la app, por configuración.
 5. **Funciones de más.** ¿La landing menciona recurrentes, reportes del mes o avisos por correo? Hoy no: solo las cuatro capacidades del brief.
