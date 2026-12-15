@@ -32,7 +32,7 @@ Finances (nombre provisional) ordena dinero de **una persona**. La marca se sien
 
 - **Serena.** El fondo es noche, no empty-state. El acento lila aparece poco y significa algo (acción, cifra que importa, foco).
 - **Exacta.** Los números no “vibran”. Tabular, mono, un formato. Sin badges `New`, sin emojis, sin “AI-powered”.
-- **Cercana, no infantil.** Vos, frases cortas, sin juzgar el gasto. Sin hype (supercharge, unlock, magia).
+- **Cercana, no infantil.** Tuteo profesional, frases cortas, sin juzgar el gasto. Sin hype (supercharge, unlock, magia).
 - **Tech / fintech.** Geometría limpia, hairlines, superficies en escalón. Cero ornamentación “craft”, cera, papel viejo o art deco.
 
 Si se cambia el nombre del producto, no se cambia esta personalidad.
@@ -43,16 +43,20 @@ Si se cambia el nombre del producto, no se cambia esta personalidad.
 
 Los textos viven en `messages/es.json`. Esta sección no inventa copy; alinea cómo se ve y cómo suena.
 
+Emilio cerró el pronombre el **14 dic 2026**: la marca le habla al usuario de **tú** (tuteo), tono **fintech profesional**. Nada de voseo en copy público ni en esta guía. `lang="es-GT"` se mantiene (locale); el trato es tuteo.
+
 | Sí | No |
 | --- | --- |
-| Español de Guatemala, voseo (`registrá`, `poné`, `vos`) | Tuteo, vosotros, spanglish de marketing |
+| Español de Guatemala, tuteo (`registra`, `pon`, `tú`) | Voseo (`registrá`, `poné`, `vos`), vosotros, spanglish de marketing |
 | Frases cortas. La primera oración responde la pregunta | Párrafos de pitch |
 | Informar el límite; alentar la meta | Regañar el gasto; celebrar con `!` |
 | Tagline de marca: **«Tu dinero, claro y en calma.»** | Eslóganes nuevos, claims sin brief |
 | Sentence case | `TODO EN MAYÚSCULAS` con tracking |
 | Punto solo en párrafos | Punto final en botones, labels, h2 cortos |
 
-La tagline es de marca. UX la coloca (p. ej. `hero.tagline` o el primer pulso bajo el `h1`) sin reescribirla y sin usarla como `h1`. El `h1` sigue siendo la promesa de producto (`hero.title`).
+Microcopy (ejemplos de trato, no copy final): `Registra el primer movimiento`, `Pon un límite`, `Entra para ver tus números`. El posesivo **tu** del tagline no es voseo.
+
+La tagline es de marca. UX la coloca (p. ej. `hero.tagline` o el primer pulso bajo el `h1`) sin reescribirla y sin usarla como `h1`. El `h1` sigue siendo la promesa de producto (`hero.title`). El copy actual de `messages/es.json` (voseo del #11) lo alinea UX; esta guía manda el trato.
 
 No interpolar el nombre provisional en un eslogan. No afirmar precio, banco, sync, usuarios, ni nativas de tienda.
 
@@ -99,10 +103,10 @@ Cuerpo y lead usan principal o secundario. Muted solo para meta, copyright, labe
 | Acento hover | `--color-accent-hover` | `#C7D2FE` | Un paso más claro, misma familia (índigo/lila). 12.83:1 sobre el fondo |
 | Acento muted | `--color-accent-muted` | `color-mix(… #A5B4FC 14%)` | Fill de selección, no bloque de sección |
 | Texto sobre acento | `--color-accent-foreground` | `#0E0F14` | 9.60:1. **Nunca blanco** sobre `#A5B4FC` (1.99:1, falla) |
-| CTA primario (hero / cierre) | `--color-primary` / `--color-primary-foreground` | `#EEEFF5` / `#0E0F14` | Botón off-white, texto noche. El acento no pinta el botón principal |
+| CTA primario (hero / cierre) | `--color-primary` / `--color-primary-foreground` | `#EEEFF5` / `#0E0F14` | Botón off-white, texto noche. El acento no pinta el botón principal. **Pendiente de confirmación de Emilio** |
 | Anillo de foco | `--color-ring` | `#A5B4FC` | 2 px offset; ver logo |
 
-El botón primario de la landing es **off-white**, no lila. El lila marca la cifra, el link, el foco y, si hace falta, un botón secundario de texto. Así se evita el “SaaS púrpura” sin traicionar Noche lila.
+El botón primario de la landing queda **off-white**, no lila, como propuesta de marca. Emilio aún no confirmó off-white vs lila: no se cambia hasta su respuesta. El lila marca la cifra, el link, el foco y, si hace falta, un botón secundario de texto. Así se evita el “SaaS púrpura” sin traicionar Noche lila.
 
 ### Bordes
 
@@ -192,13 +196,16 @@ Grilla de **4 px**. Mismo tipo de objeto, mismo tamaño.
 
 ### Espacio
 
-| Token | Valor | Uso |
-| --- | --- | --- |
-| `--space-1` … `--space-4` | 4 / 8 / 12 / 16 | Dentro de controles |
-| `--space-5` `--space-6` | 20 / 24 | Padding de card; gap de grupo |
-| `--space-8` `--space-10` `--space-12` | 32 / 40 / 48 | Entre grupos; header |
-| `--space-16` `--space-20` | 64 / 80 | Entre secciones (móvil / default) |
-| `--space-24` `--space-32` | 96 / 128 | Entre secciones desktop; aire del hero |
+La rampa vive en `@theme` como `--spacing-*` (Tailwind 4: `p-4`, `gap-6`, `m-8`, `p-section`). `--space-*` son alias de `var(--spacing-*)` para CSS suelto. Base: `--spacing: 0.25rem` (grilla de 4 px). Prohibido `p-[13px]` y hex de espacio. Un múltiplo de 4 que no esté en la tabla (p. ej. 28) vale para alinear; no es un token nuevo.
+
+| Token `@theme` | Alias CSS | Valor | Uso |
+| --- | --- | --- | --- |
+| `--spacing-1` … `--spacing-4` | `--space-1` … `--space-4` | 4 / 8 / 12 / 16 | Dentro de controles · `p-1`…`p-4` |
+| `--spacing-5` `--spacing-6` | `--space-5` `--space-6` | 20 / 24 | Padding de card; gap de grupo |
+| `--spacing-8` `--spacing-10` `--spacing-12` | `--space-8` `--space-10` `--space-12` | 32 / 40 / 48 | Entre grupos; header |
+| `--spacing-16` `--spacing-20` | `--space-16` `--space-20` | 64 / 80 | Entre secciones (móvil / default) |
+| `--spacing-24` `--spacing-32` | `--space-24` `--space-32` | 96 / 128 | Entre secciones desktop; aire del hero |
+| `--spacing-section` / `--spacing-section-lg` | — | 80 / 128 | `py-section`, `py-section-lg` |
 
 Hero desktop: 96–128 px del nav al `h1`. Móvil: 48–64. Padding de página: 24–32. Contenido máximo: `--width-content` 72 rem (~1152 px). Header: `--header-height` 64 px.
 
@@ -368,12 +375,12 @@ Modo **Read**. Misma cáscara. Un `h1`. Prosa a `--width-prose`, leading 1.6. Ba
 - El preview de producto es el momento rico. El resto, quieto.
 - Revisar móvil 390 y desktop 1280. El hero no deja una franja muerta.
 - Accesibilidad: foco visible (`--color-ring`), targets ≥ 24 px (44 px táctil en nav/CTA), skip link, un `h1`, landmarks del outline.
-- Copy: no reescribir la tagline; no añadir claims. Cualquier imagen nueva se consulta a Emilio.
+- Copy: tuteo profesional (`tú`, `registra`, `pon`). No voseo. No reescribir la tagline; no añadir claims. Cualquier imagen nueva se consulta a Emilio.
 - Skills: Impeccable (shape, typeset, polish), UI UX Pro Max (patrones de landing, a11y), unslop (quitar look de IA). Si una skill sugiere otra paleta o Inter/Syne/Orbitron, gana esta marca.
 
 ## Guía para Developer
 
-- Importar `styles/tokens.css` desde `globals.css` (ya en este PR). Utilidades Tailwind 4: `bg-background`, `text-foreground`, `text-accent`, `font-sans`, `font-mono`, `rounded-lg`, `p-section`, etc.
+- Importar `styles/tokens.css` desde `globals.css` (ya en este PR). Utilidades Tailwind 4: `bg-background`, `text-foreground`, `text-accent`, `font-sans`, `font-mono`, `rounded-lg`, `p-4` / `gap-6` / `p-section` (rampa `--spacing-*` en `@theme`). En CSS suelto: `var(--space-4)` (alias). No `p-[13px]`.
 - En JSX: `className` con tokens. Prohibido `bg-[#A5B4FC]`, `text-[#0E0F14]`, `from-purple-500`.
 - Tipografía: `next/font` → `--font-manrope` / `--font-ibm-plex-mono`. Body `font-sans`. Cifras `font-mono tabular-nums`.
 - Textos: solo `messages/es.json`. `lang="es-GT"`. CTA `href` desde `config/site.ts` / `lib/env.ts`.
@@ -411,7 +418,8 @@ Modo **Read**. Misma cáscara. Un `h1`. Prosa a `--width-prose`, leading 1.6. Ba
 | `--color-info` | `#A5B4FC` |
 | `--font-sans` | Manrope, ui-sans-serif, system-ui, sans-serif |
 | `--font-mono` | IBM Plex Mono, ui-monospace, monospace |
-| `--space-1` … `--space-32` | 4–128 px (ver `tokens.css`) |
+| `--spacing-1` … `--spacing-32` | 4–128 px en `@theme` (`p-4`, `gap-6`, …) |
+| `--space-1` … `--space-32` | Alias CSS de `--spacing-*` |
 | `--radius-sm` … `--radius-xl` | 6 / 10 / 16 / 20 |
 | `--ease-standard` | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--duration-fast` / `base` / `slow` | 150 / 200 / 400 ms |
@@ -421,6 +429,7 @@ Modo **Read**. Misma cáscara. Un `h1`. Prosa a `--width-prose`, leading 1.6. Ba
 ## Preguntas para Emilio (no bloquean el PR)
 
 1. **Figma.** No pude leer el archivo. ¿El mark Órbita ya tiene SVG listo para exportar (tamaños, espacio libre, versión mono)? Si las medidas de Figma difieren, actualizo tokens y esta guía.
-2. **Derivados.** Superficies `#16171F` / `#1C1D27`, hover de acento `#C7D2FE`, CTA off-white en vez de botón lila. ¿Algún derivado sobra o falta?
-3. **Nombre de producto** para el wordmark (sigue provisional).
-4. **Tagline en copy:** ¿UX suma `hero.tagline` con «Tu dinero, claro y en calma.» o reemplaza parte del lead actual?
+2. **Derivados.** Superficies `#16171F` / `#1C1D27`, hover de acento `#C7D2FE`. ¿Algún derivado sobra o falta?
+3. **CTA primario off-white** (`--color-primary` `#EEEFF5`, texto `#0E0F14`) vs botón lila: **pendiente de tu respuesta**. No se cambia hasta que confirmes. El PR lo deja off-white.
+4. **Nombre de producto** para el wordmark (sigue provisional).
+5. **Tagline en copy:** ¿UX suma `hero.tagline` con «Tu dinero, claro y en calma.» o reemplaza parte del lead actual?
