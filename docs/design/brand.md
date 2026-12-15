@@ -56,7 +56,7 @@ Emilio cerró el pronombre el **14 dic 2026**: la marca le habla al usuario de *
 
 Microcopy (ejemplos de trato, no copy final): `Registra el primer movimiento`, `Pon un límite`, `Entra para ver tus números`. El posesivo **tu** del tagline no es voseo.
 
-La tagline es de marca. UX la coloca (p. ej. `hero.tagline` o el primer pulso bajo el `h1`) sin reescribirla y sin usarla como `h1`. El `h1` sigue siendo la promesa de producto (`hero.title`). El copy actual de `messages/es.json` (voseo del #11) lo alinea UX; esta guía manda el trato.
+La tagline es de marca. UX la coloca (p. ej. `hero.tagline` o el primer pulso bajo el `h1`) sin reescribirla y sin usarla como `h1`. El `h1` sigue siendo la promesa de producto (`hero.title`). El copy público en `messages/es.json` ya está en **tú** (en `main` desde #11); esta guía manda el mismo trato.
 
 No interpolar el nombre provisional en un eslogan. No afirmar precio, banco, sync, usuarios, ni nativas de tienda.
 
