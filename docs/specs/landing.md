@@ -64,7 +64,7 @@ Eje, ya elegido: **«Tu dinero, claro y en calma.»**
 
 Esa frase es la voz. No es la definición citable y no reemplaza al `h1`. Se muestra **una vez en el hero**, como línea de tono junto al título factual. Una segunda aparición solo en el footer, como firma, si Emilio confirma la pregunta 2. No se repite en features, en el CTA ni en el title de SEO: ahí hace falta la frase que un buscador puede citar.
 
-El brief (10 dic 2026) pedía voseo. Emilio lo sustituyó: la marca le habla al usuario de **tú**, con tono fintech profesional. El copy público y esta guía usan tuteo. No queda voseo (`vos`, `registrás`, `entrá`, `llevás`, `sos`). El PR #11 está en voseo: UX/UI lo pasa a tú en `messages/es.json` y en el outline si lo repite.
+El brief (10 dic 2026) pedía voseo. Emilio lo sustituyó: la marca le habla al usuario de **tú**, con tono fintech profesional. El copy público y esta guía usan tuteo. No queda voseo (`vos`, `registrás`, `entrá`, `llevás`, `sos`). En `main`, el merge de #11 (`8d30dd6`) ya dejó `messages/es.json` y el outline en tú.
 
 El resto del tono sale del brief, con ese ajuste de tratamiento:
 
@@ -385,7 +385,7 @@ Ajustes que esta spec pide. Los aplica UX/UI en `messages/es.json`; no van en es
 | 7 | El outline dice «sin marca» en el copy | Sigue siendo cierto para nombre, logo y paleta. Deja de ser cierto para el tagline |
 | 8 | No define la frase citable como criterio | El hero tiene que poder citarse con la frase de esta spec |
 | 9 | No prohíbe un `Offer` a precio 0 | Queda prohibido hasta que haya un precio real |
-| 10 | Copy provisional en voseo (`Registrá`, `poné`, `guardá`, `seguí`, `llevás`, `Iniciá`, `Creá`, `Usala`, `tenés`, `vos`, `Sos`) en `messages/es.json` y la guía del outline | Pasa a tuteo: `Registra`, `pon`, `guarda`, `sigue`, `llevas`, `Inicia`, `Crea`, `Úsala`, `tienes`, `tú`, `Eres`. El brief pedía voseo; Emilio decidió tú |
+| 10 | El copy de #11 ya está en `main` (`8d30dd6`) en tuteo | Nada pendiente. No hay que volver a pasar `messages/es.json` ni el outline de voseo a tú |
 
 No se pide cambiar el orden de las secciones ni partir precio y FAQ en otra página.
 
