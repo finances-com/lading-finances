@@ -1,4 +1,4 @@
-﻿## Summary
+## Summary
 
 - Issue: #<número>
 - Rol:

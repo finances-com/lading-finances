@@ -1,4 +1,4 @@
-﻿# Checklist SEO / GEO · lading-finances
+# Checklist SEO / GEO · lading-finances
 
 La landing es **pública e indexable**. Completar esto en cada PR que toque HTML, metadata, JSON-LD o copy. Sin diseño visual en esta fase: estructura, semántica y placeholders.
 

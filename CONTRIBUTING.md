@@ -1,4 +1,4 @@
-﻿# Contribuir · lading-finances
+# Contribuir · lading-finances
 
 Landing pública de Finances (Next.js). Emilio es el product owner y el único que mergea a `main` (vía Agents). Ningún agente mergea.
 

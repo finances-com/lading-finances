@@ -1,4 +1,4 @@
-﻿---
+---
 name: Task
 about: Tarea de estructura de la landing (un rol, una rama)
 title: ""

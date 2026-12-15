@@ -1,4 +1,4 @@
-﻿# Estrategia de ramas · lading-finances
+# Estrategia de ramas · lading-finances
 
 Landing pública de Finances. Este documento manda sobre nombres de rama, PRs y merge. El código de producto no se escribe aquí.
 
