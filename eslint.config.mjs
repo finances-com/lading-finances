@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored design skills from app-finances (issue #13). Do not lint them.
+    ".agents/**",
+    ".cursor/**",
   ]),
 ]);
 
