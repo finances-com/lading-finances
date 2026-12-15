@@ -4,7 +4,7 @@ Mapa de **secciones, rutas y jerarquía**. Copy provisional en `messages/es.json
 
 **Fuera de alcance (este PR y esta fase):** colores, logo, tipografía, componentes `.tsx`, Figma. Emilio elige paleta y logo aparte. El Developer conecta estas claves en #5, #6 y #8.
 
-Textos: español **es-GT**, voseo, frases cortas. Sin nombre de producto final y sin eslóganes de paleta. Claves `<seccion>.<elemento>`; comunes en `common.*`.
+Textos públicos: español **es-GT**, **tú** (no voseo), tono fintech profesional, frases cortas. Sin nombre de producto final y sin eslóganes de paleta. Claves `<seccion>.<elemento>`; comunes en `common.*`. Sin mockups en esta fase.
 
 ## Rutas (inglés)
 
@@ -61,7 +61,7 @@ Patrón: `<seccion>.<elemento>` en camelCase, igual que `app-finances` (`common.
 | `features` | Cuatro capacidades del brief + bloque “qué no es” |
 | `howItWorks` | Tres pasos |
 | `pricing` | Sin tarifas: una respuesta citable |
-| `faq` | Diez preguntas reales (misma fuente que `FAQPage`) |
+| `faq` | Diez preguntas reales (misma fuente que `FAQPage`). Sin rango de edad hasta que Emilio lo confirme |
 | `cta` | Cierre; un solo botón primario |
 | `footer` | Copyright con `{year}`, nota corta, eco de legales |
 | `privacy` / `terms` | Borradores. No tratarlos como política vigente |
@@ -80,7 +80,7 @@ Pensado para snippet y para cita de un modelo: la primera frase de cada bloque r
 - Las cuentas de la app son **etiquetas** (efectivo, banco, tarjeta), no una cuenta bancaria conectada.
 - La moneda la define el perfil; en Guatemala, en la práctica, quetzales. **Nunca** hardcodear “Q” en JSX.
 - La app es **privada** (hace falta entrar). Esta landing es **pública e indexable**.
-- Tono: vos. En metas se puede alentar. En gastos y límites se informa, no se juzga.
+- Tono público: tú, fintech profesional. En metas se puede alentar. En gastos y límites se informa, no se juzga. El copy público no nombra a personas del equipo.
 
 **No se afirma (no está en el brief o no se puede cumplir):**
 
@@ -92,7 +92,11 @@ Pensado para snippet y para cita de un modelo: la primera frase de cada bloque r
 - Fechas de lanzamiento, número de usuarios, testimonios, SLAs, certificaciones (ISO, PCI, “grado bancario”).
 - “Nunca vendemos tus datos” u otras cláusulas legales firmes: los avisos son **borrador**.
 
-El JSON-LD (`Organization`, `WebSite`, `FAQPage`, `SoftwareApplication` / `WebApplication`) reutiliza `seo.*`, `common.productName`, `hero.lead` y `faq.*`. Sin datos personales ni secretos.
+El JSON-LD (`Organization`, `WebSite`, `FAQPage`, `SoftwareApplication` / `WebApplication`) reutiliza `seo.*`, `common.productName`, `hero.lead` y `faq.*`. Sin datos personales ni secretos. **Sin `offers` y sin `price: 0`:** eso afirmaría que es gratis. Hasta que haya un precio publicado, el `SoftwareApplication` / `WebApplication` no declara oferta.
+
+El rango de edad 18–35 del brief **no se publica** (`faq.whoAnswer`, `seo.*`, `llms.txt`) hasta que Emilio lo confirme. Internamente sigue siendo contexto de producto.
+
+Pendiente de APROBADO del [PR #17](https://github.com/finances-com/lading-finances/pull/17): tagline una sola vez en el hero, dos preguntas nuevas del FAQ, y quitar de `seo.llmsTxt` la nota de paleta/logo. No se aplican en este PR.
 
 ## Qué conecta cada issue
 
@@ -109,5 +113,6 @@ El JSON-LD (`Organization`, `WebSite`, `FAQPage`, `SoftwareApplication` / `WebAp
 3. ¿El CTA apunta a la app (login WorkOS) o a un form de espera? Hoy: URL de la app por env.
 4. Razón social, correo de contacto y domicilio para privacidad/términos.
 5. ¿Se nombra al proveedor de identidad en el aviso, o se deja genérico?
+6. ¿Se publica el rango 18–35 del brief, o la página dice solo «para una persona»? Hoy: no se publica.
 
 Mientras tanto, los placeholders de `common.legalName` y `privacy.contactBody` / `terms.contactBody` se quedan explícitos como “por completar”.
