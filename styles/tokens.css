@@ -1,7 +1,7 @@
 /*
   Noche lila + Órbita.
   Source of truth: docs/design/brand.md
-  Semantic names stay stable if a later layout PR starts from neutrals.
+  Replaces #5 neutrals (Canvas / CanvasText) with brand values; semantic names stay.
 */
 
 @theme {
