@@ -2,9 +2,9 @@
 
 Mapa de **secciones, rutas y jerarquía**. Copy provisional en `messages/es.json`. Fuente de producto: `docs/design/product-brief.md` en `app-finances`.
 
-**Fuera de alcance (este PR y esta fase):** colores, logo, tipografía, componentes `.tsx`, Figma. Emilio elige paleta y logo aparte. El Developer conecta estas claves en #5, #6 y #8.
+**Nota:** este outline nació en la fase de solo estructura. La marca ya está elegida: `docs/design/brand.md` y `styles/tokens.css` (Noche lila + Órbita). No se reabre paleta, logo ni tipografía. Los componentes `.tsx` los hace el Developer (05).
 
-Textos públicos: español **es-GT**, **tú** (no voseo), tono fintech profesional, frases cortas. Sin nombre de producto final y sin eslóganes de paleta. Claves `<seccion>.<elemento>`; comunes en `common.*`. Sin mockups en esta fase.
+Textos públicos: español **es-GT**, **tú** (no voseo), tono fintech profesional, frases cortas. Sin nombre de producto final y sin eslóganes de paleta. Claves `<seccion>.<elemento>`; comunes en `common.*`.
 
 ## Rutas (inglés)
 

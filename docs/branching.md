@@ -26,19 +26,19 @@ El número es el del issue de GitHub:
 
 ## Flujo por PR
 
-1. **Orchestrator** crea el issue (rol, rama, archivos, criterios, dependencias).
-2. **UX/UI** (cuando el issue lo pide) cierra estructura de secciones y copy en `messages/es.json`.
-3. **Developer** implementa en la rama del issue y **abre el PR hacia `main`**. No mergea.
-4. **Architecture Guardian** y **Security & QA** revisan **cada** PR:
+1. **Orchestrator (01)** crea el issue (rol, rama, archivos, criterios, dependencias) y marca con listo los preparados.
+2. **UX/UI (03)** (cuando el issue lo pide) cierra estructura de secciones y copy en `messages/es.json`.
+3. **Developer (05)** implementa en la rama del issue y **abre el PR hacia `main`**. No mergea. No empieza otra issue si hay un PR esperando.
+4. **Architecture Guardian (02)** y **Security & QA (04)** revisan **cada** PR:
    - `pnpm lint`, `pnpm typecheck` y `pnpm build` en verde.
-   - Guardian: estructura, nada hardcodeado, tokens neutros, textos desde `messages/es.json`.
+   - Guardian: estructura, nada hardcodeado, tokens de `styles/tokens.css`, textos desde `messages/es.json`.
    - Security: secretos, `NEXT_PUBLIC_*`, dependencias no aprobadas, HTML/SEO sin fugas. **Puede bloquear.**
    - Veredicto en comentario: **APROBADO**, **CAMBIOS REQUERIDOS** o **BLOQUEADO**.
 5. Merge **solo** cuando Guardian y Security aprobaron **y** Emilio/Agents da el visto bueno. Emilio/Agents hace el merge a mano.
 
 ## Orden de dependencias (estructura)
 
-Hasta que Emilio elija paleta y logo en Figma, el trabajo es **solo estructura**. Sin diseño visual: placeholders y variables CSS neutras.
+La fase de solo estructura ya cerró. La marca elegida vive en `docs/design/brand.md` y `styles/tokens.css`. El orden de abajo es el historial de andamiaje.
 
 1. Branching, plantillas y CONTRIBUTING (este doc).
 2. Andamiaje Next.js (stack alineado con `app-finances`) y `AGENTS.md` de la landing.
